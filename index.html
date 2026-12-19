@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARKLOK - Locação Inteligente | Sistema de Gestão para Locadora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/mascot-avatar.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/modules.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       LOGIN SCREEN (Actloc Layout + Arklok Brand & Mascot)
+       ========================================================= -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-container">
+      <!-- Left Column: Brand + White Card -->
+      <div class="login-left">
+        <div class="login-brand">
+          <div class="login-brand-row">
+            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="arklokLogoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF8A3D" />
+                  <stop offset="100%" stop-color="#E54D1A" />
+                </linearGradient>
+              </defs>
+              <path d="M24 4L6 42H14.5L24 21.5L33.5 42H42L24 4Z" fill="url(#arklokLogoGrad)" />
+              <path d="M11 33.5C18 28.5 29 27.5 39 30.5" stroke="#1E293B" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <div class="brand-wordmark">
+              <div class="brand-title">ARK<span>LOK</span></div>
+              <div class="brand-tagline">Locação Inteligente</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-card">
+          <h1 class="login-card-title">Login <strong>ARKLOK</strong></h1>
+          <p class="login-card-subtitle">(Entre com seu login e senha)</p>
+
+          <form id="login-form" class="login-form" autocomplete="on">
+            <input
+              type="text"
+              id="login-user"
+              class="login-input"
+              placeholder="Login"
+              value="admin@arklok.com.br"
+              required
+            />
+            <input
+              type="password"
+              id="login-pass"
+              class="login-input"
+              placeholder="Senha"
+              value="arklok2026"
+              required
+            />
+            <button type="submit" class="btn-login-submit">Entrar</button>
+          </form>
+
+          <div class="login-links">
+            <a href="#recover" id="link-forgot-pass">Esqueci minha senha</a>
+            <div>
+              Ainda não tem conta?
+              <a href="#register" id="link-register">Crie um acesso agora</a>
+            </div>
+          </div>
+
+          <div class="login-demo-hint">
+            <span>Acesso rápido demonstração pronto</span>
+            <button type="button" id="btn-demo-enter">Entrar direto →</button>
+          </div>
+
+          <div class="login-card-footer">
+            Sistema de Locadora - <strong>ARKLOK</strong> &copy; 2026
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Arklok Mascot Illustration -->
+      <div class="login-right">
+        <div class="login-mascot-wrap">
+          <img
+            src="assets/mascot-login.jpg"
+            alt="Mascote Arklok Locação Inteligente apresentando painel de gestão e equipamentos"
+            class="login-mascot-img"
+          />
+          <div class="login-mascot-caption">
+            <span>ARKLOK</span> Andaimes • Escoras • Betoneiras • Marteletes • São Paulo - SP
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       AUTHENTICATED APPLICATION SHELL
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Dark Charcoal Navbar -->
+    <header class="top-navbar">
+      <div class="nav-left">
+        <button class="nav-icon-btn" id="btn-toggle-drawer" title="Menu Principal" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="nav-icon-btn nav-back-btn" id="btn-nav-back" title="Voltar ao Painel">
+          <svg viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+          <span class="nav-back-text">Voltar</span>
+        </button>
+
+        <div class="nav-shortcut-group" style="display:flex;align-items:center;gap:4px;margin-left:6px;">
+          <button class="nav-icon-btn" data-route="dashboard" title="Painel de Gestão">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </button>
+          <button class="nav-icon-btn" data-route="produtos" title="Produtos / Equipamentos">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </button>
+          <button class="nav-icon-btn" data-route="locacoes" title="Locações & Contratos">
+            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="5" height="4" rx="1"/><rect x="9.5" y="17" width="5" height="4" rx="1"/><rect x="16" y="17" width="5" height="4" rx="1"/><path d="M12 7v5m0 0H5.5v5m6.5-5h6.5v5m-6.5-5v5"/></svg>
+          </button>
+          <button class="nav-icon-btn" data-route="financeiro" title="Financeiro (Contas a Pagar e Receber)">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </button>
+          <button class="nav-icon-btn" id="btn-global-search" title="Busca Rápida (Ctrl+K)">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Brand -->
+      <div class="nav-center-brand" data-route="dashboard" title="Ir para o Painel">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 3L4 31H10.5L18 16L25.5 31H32L18 3Z" fill="#FFFFFF" />
+          <path d="M8.5 24.5C14 21 22 20.5 29.5 22.5" stroke="#F26522" stroke-width="3.2" stroke-linecap="round" />
+        </svg>
+        <div class="nav-center-brand-text">ARK<span>LOK</span></div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="nav-right">
+        <button class="nav-user-trigger" id="btn-user-menu" title="Perfil e Configurações">
+          <span class="nav-user-name" id="nav-user-label">ARKLOK [5826]</span>
+          <div class="nav-avatar-wrap">
+            <img src="assets/mascot-avatar.jpg" alt="Avatar Arklok" class="nav-avatar" />
+            <span class="nav-status-dot"></span>
+          </div>
+        </button>
+
+        <span class="nav-flag" title="Português (Brasil)">
+          <svg viewBox="0 0 24 16" width="24" height="16">
+            <rect width="24" height="16" fill="#009B3A"/>
+            <polygon points="12,2 21,8 12,14 3,8" fill="#FFDF00"/>
+            <circle cx="12" cy="8" r="3.4" fill="#002776"/>
+            <path d="M9.2 7.4C11 6.7 13.4 7.1 15 8.5" stroke="#FFF" stroke-width="0.7" fill="none"/>
+          </svg>
+        </span>
+
+        <button class="nav-icon-btn" data-route="clientes" title="Cadastros / Agenda de Clientes">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+        <button class="nav-icon-btn" data-route="devolver" title="Histórico & Devoluções">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        </button>
+        <button class="nav-icon-btn" id="btn-notifications" title="Notificações">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span class="nav-badge-count" id="notif-badge">4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slide-out Navigation Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Menu Lateral">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+            <path d="M18 3L4 31H10.5L18 16L25.5 31H32L18 3Z" fill="#FFFFFF" />
+            <path d="M8.5 24.5C14 21 22 20.5 29.5 22.5" stroke="#F26522" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="drawer-brand-name">ARK<span>LOK</span></div>
+            <div style="font-size:9px;letter-spacing:1.8px;color:#94a3b8;text-transform:uppercase;">Locação Inteligente</div>
+          </div>
+        </div>
+        <button class="drawer-close" id="btn-close-drawer" aria-label="Fechar menu">✕</button>
+      </div>
+
+      <nav class="drawer-nav">
+        <div class="drawer-section-label">Principal</div>
+        <button class="drawer-item" data-route="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Painel de Gestão
+        </button>
+
+        <div class="drawer-section-label">Operacional</div>
+        <button class="drawer-item" data-route="clientes">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Clientes
+          <span class="drawer-item-badge" id="badge-clients">0</span>
+        </button>
+        <button class="drawer-item" data-route="produtos">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Produtos / Equipamentos
+          <span class="drawer-item-badge" id="badge-products">97</span>
+        </button>
+        <button class="drawer-item" data-route="locacoes">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Locações &amp; Orçamentos
+          <span class="drawer-item-badge" id="badge-rentals">26</span>
+        </button>
+        <button class="drawer-item" data-route="devolver">
+          <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Devoluções (Check-in)
+        </button>
+
+        <div class="drawer-section-label">Financeiro</div>
+        <button class="drawer-item" data-route="financeiro">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Contas a Pagar &amp; Receber
+        </button>
+
+        <div class="drawer-section-label">Sistema</div>
+        <button class="drawer-item" data-route="configuracoes">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Configurações da Locadora
+        </button>
+        <button class="drawer-item" id="btn-drawer-logout" style="color:#f87171;">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sair do Sistema
+        </button>
+      </nav>
+
+      <div class="drawer-footer">
+        <div class="drawer-mascot-card">
+          <img src="assets/mascot-avatar.jpg" alt="Mascote Arklok" />
+          <div class="drawer-mascot-card-text">
+            <strong>Suporte Arklok</strong>
+            <small>São Paulo - SP • Online</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Dropdowns -->
+    <div id="notifications-dropdown" class="dropdown-panel hidden"></div>
+    <div id="user-dropdown" class="dropdown-panel hidden" style="width:240px;"></div>
+
+    <!-- Main Dynamic View Container -->
+    <main id="main-content" class="main-content"></main>
+  </div>
+
+  <!-- Global Modal Overlay -->
+  <div id="modal-root"></div>
+
+  <!-- Floating Tooltip for SVG Charts -->
+  <div id="chart-tooltip" class="chart-tooltip"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
